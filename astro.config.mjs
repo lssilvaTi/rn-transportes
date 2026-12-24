@@ -6,6 +6,8 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   site: 'https://rntransportesbh.com.br',
   vite: {
-    plugins: [tailwindcss()]
+    plugins: [tailwindcss()],
+    // Scripts sempre em arquivos: a CSP (vercel.json) bloqueia scripts embutidos no HTML.
+    build: { assetsInlineLimit: 0 }
   }
 });
